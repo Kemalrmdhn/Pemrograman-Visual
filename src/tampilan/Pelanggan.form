@@ -283,6 +283,9 @@
           </Border>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="ancestorAdded" listener="javax.swing.event.AncestorListener" parameters="javax.swing.event.AncestorEvent" handler="jPanel1AncestorAdded"/>
+      </Events>
 
       <Layout>
         <DimensionLayout dim="0">
@@ -318,6 +321,9 @@
       </Layout>
       <SubComponents>
         <Component class="javax.swing.JTextField" name="txtcari">
+          <Events>
+            <EventHandler event="keyPressed" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtcariKeyPressed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="bcari">
           <Properties>

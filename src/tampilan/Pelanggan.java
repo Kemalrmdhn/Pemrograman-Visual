@@ -195,6 +195,21 @@ public class Pelanggan extends javax.swing.JFrame {
         bkeluar.addActionListener(this::bkeluarActionPerformed);
 
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Data Pelanggan", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 12))); // NOI18N
+        jPanel1.addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
+                jPanel1AncestorAdded(evt);
+            }
+            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
+            }
+            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
+            }
+        });
+
+        txtcari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtcariKeyPressed(evt);
+            }
+        });
 
         bcari.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         bcari.setText("Cari");
@@ -411,7 +426,7 @@ public class Pelanggan extends javax.swing.JFrame {
            jk = "P";
         }
         
-        String sql = "update pelanggan set nama=?, jk=?, telp=?, alamat=? where idS=?";
+        String sql = "update pelanggan set nmplg=?, jk=?, telp=?, alamat=? where id=?";
         try{
             PreparedStatement stat = conn.prepareStatement(sql);
             stat.setString(1, txtnm.getText());
@@ -498,6 +513,14 @@ public class Pelanggan extends javax.swing.JFrame {
     private void rlakiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_rlakiMouseClicked
         // TODO add your handling code here:
     }//GEN-LAST:event_rlakiMouseClicked
+
+    private void jPanel1AncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_jPanel1AncestorAdded
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jPanel1AncestorAdded
+
+    private void txtcariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtcariKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtcariKeyPressed
 
     /**
      * @param args the command line arguments

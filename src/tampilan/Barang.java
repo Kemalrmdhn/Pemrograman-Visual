@@ -49,7 +49,8 @@ public class Barang extends javax.swing.JFrame {
         String cari = txtcari.getText();
         try {
             String sql = "SELECT * FROM barang WHERE kdbrg LIKE '%" + cari + "%' "
-                    + "OR nmbrg LIKE '%" + cari + "%' ORDER BY kdbrg ASC";
+                    + "OR nmbrg LIKE '%" + cari + "%' "
+                    + "OR jenisbrg LIKE '%" + cari + "%' ORDER BY kdbrg ASC";
             Statement stat = conn.createStatement();
             ResultSet rs = stat.executeQuery(sql);
             while (rs.next()) {
@@ -170,9 +171,14 @@ public class Barang extends javax.swing.JFrame {
         bkeluar.setText("Keluar");
         bkeluar.addActionListener(this::bkeluarActionPerformed);
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Data Pelanggan", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 12))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Data Barang ", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 1, 12))); // NOI18N
 
         txtcari.addActionListener(this::txtcariActionPerformed);
+        txtcari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtcariKeyPressed(evt);
+            }
+        });
 
         bcari.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         bcari.setText("Cari");
@@ -442,6 +448,10 @@ public class Barang extends javax.swing.JFrame {
     private void txtcariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtcariActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtcariActionPerformed
+
+    private void txtcariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtcariKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtcariKeyPressed
 
     /**
      * @param args the command line arguments
